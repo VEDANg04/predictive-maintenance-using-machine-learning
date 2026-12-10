@@ -19,15 +19,20 @@ from pdm.cwru import CLASS_ORDER, split_by_load
 from pdm.features import FEATURE_COLUMNS
 
 
-def train_evaluate(features: pd.DataFrame) -> tuple[RandomForestClassifier, dict, pd.DataFrame, pd.DataFrame]:
-    train, test = split_by_load(features)
-    model = RandomForestClassifier(
+def make_cwru_classifier() -> RandomForestClassifier:
+    """Create the benchmark classifier with its fixed training settings."""
+    return RandomForestClassifier(
         n_estimators=400,
         min_samples_leaf=2,
         class_weight="balanced_subsample",
         random_state=42,
         n_jobs=-1,
     )
+
+
+def train_evaluate(features: pd.DataFrame) -> tuple[RandomForestClassifier, dict, pd.DataFrame, pd.DataFrame]:
+    train, test = split_by_load(features)
+    model = make_cwru_classifier()
     model.fit(train[FEATURE_COLUMNS], train["label"])
     predicted = model.predict(test[FEATURE_COLUMNS])
     precision, recall, f1, support = precision_recall_fscore_support(

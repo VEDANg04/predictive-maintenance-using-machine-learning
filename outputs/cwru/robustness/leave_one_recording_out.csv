@@ -1,0 +1,17 @@
+recording_id,load_hp,actual_class,test_windows,accuracy,predicted_classes
+97,0,Normal,39,1.0,Normal: 39
+105,0,Inner race,19,1.0,Inner race: 19
+118,0,Ball,19,1.0,Ball: 19
+130,0,Outer race,19,1.0,Outer race: 19
+98,1,Normal,79,1.0,Normal: 79
+106,1,Inner race,19,1.0,Inner race: 19
+119,1,Ball,19,1.0,Ball: 19
+131,1,Outer race,19,1.0,Outer race: 19
+99,2,Normal,79,1.0,Normal: 79
+107,2,Inner race,19,1.0,Inner race: 19
+120,2,Ball,19,1.0,Ball: 19
+132,2,Outer race,19,1.0,Outer race: 19
+100,3,Normal,79,1.0,Normal: 79
+108,3,Inner race,19,1.0,Inner race: 19
+121,3,Ball,19,1.0,Ball: 19
+133,3,Outer race,19,1.0,Outer race: 19

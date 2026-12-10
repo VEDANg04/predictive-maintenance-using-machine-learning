@@ -1,0 +1,5 @@
+held_out_load_hp,train_recordings,test_recordings,test_windows,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1
+0,12,4,96,1.0,1.0,1.0,1.0,1.0
+1,12,4,136,1.0,1.0,1.0,1.0,1.0
+2,12,4,136,1.0,1.0,1.0,1.0,1.0
+3,12,4,136,1.0,1.0,1.0,1.0,1.0

@@ -373,6 +373,55 @@ with benchmark_tab:
         per_class = pd.DataFrame(metrics["classes"]).T.rename_axis("Class").reset_index()
         st.markdown("#### Per-class results")
         st.dataframe(per_class, width="stretch", hide_index=True)
+        robustness_dir = CWRU_METRICS_PATH.parent / "robustness"
+        robustness_summary_path = robustness_dir / "summary.json"
+        if robustness_summary_path.is_file():
+            robustness = json.loads(robustness_summary_path.read_text(encoding="utf-8"))
+            st.markdown("#### Robustness experiments")
+            st.caption("Each fold retrains the classifier while holding out complete load groups or complete recordings.")
+            robust_cols = st.columns(4)
+            recording_metrics = robustness["leave_one_recording_out"]
+            robust_cols[0].metric("Recording-held-out balanced accuracy", f"{recording_metrics['balanced_accuracy']:.1%}")
+            robust_cols[1].metric("Mean recording accuracy", f"{robustness['recording_accuracy_mean']:.1%}")
+            robust_cols[2].metric("Lowest recording accuracy", f"{robustness['recording_accuracy_min']:.1%}")
+            robust_cols[3].metric("Recording folds", str(robustness["recording_fold_count"]))
+
+            load_results_path = robustness_dir / "leave_one_load_out.csv"
+            if load_results_path.is_file():
+                st.markdown("##### Leave one load out")
+                st.caption("The model is retrained on the other three loads for each held-out load.")
+                load_results = pd.read_csv(load_results_path).rename(columns={
+                    "held_out_load_hp": "Held-out load (HP)",
+                    "train_recordings": "Training recordings",
+                    "test_recordings": "Test recordings",
+                    "test_windows": "Test windows",
+                    "accuracy": "Accuracy",
+                    "balanced_accuracy": "Balanced accuracy",
+                    "macro_precision": "Macro precision",
+                    "macro_recall": "Macro recall",
+                    "macro_f1": "Macro F1",
+                })
+                st.dataframe(load_results.round(3), width="stretch", hide_index=True)
+
+            recording_results_path = robustness_dir / "leave_one_recording_out.csv"
+            if recording_results_path.is_file():
+                with st.expander("Per-recording results"):
+                    recording_results = pd.read_csv(recording_results_path).rename(columns={
+                        "recording_id": "Recording",
+                        "load_hp": "Load (HP)",
+                        "actual_class": "Actual class",
+                        "test_windows": "Test windows",
+                        "accuracy": "Accuracy",
+                        "predicted_classes": "Predicted class counts",
+                    })
+                    st.dataframe(recording_results.round({"Accuracy": 3}), width="stretch", hide_index=True)
+            recording_confusion_path = robustness_dir / "recording_oof_confusion_matrix.csv"
+            if recording_confusion_path.is_file():
+                st.markdown("##### Recording-held-out confusion matrix")
+                st.caption("Pooled out-of-fold predictions; each window is scored by a model that did not train on its recording.")
+                st.dataframe(pd.read_csv(recording_confusion_path, index_col=0), width="stretch")
+        else:
+            st.info("Additional load and recording robustness results are not available yet. Run `python scripts/evaluate_robustness.py` to generate them.")
         st.caption("The saved CWRU model can be selected in the sidebar for 12 kHz uploads. These results do not establish generalization to other machines.")
     else:
         st.info("No CWRU benchmark has been generated yet. Download the official recordings, then run the evaluation commands below.")

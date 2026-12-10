@@ -49,11 +49,14 @@ The official site does not state a data license. The download script fetches the
 ```bash
 python scripts/download_cwru.py
 python scripts/evaluate_cwru.py
+python scripts/evaluate_robustness.py
 ```
 
 The benchmark extracts the same signal features used by the dashboard and trains a Random Forest on complete recordings from 0, 1, and 2 HP. It evaluates on the complete 3 HP recordings, so windows from one recording cannot appear in both train and test. Results are written to `outputs/cwru/`: `metrics.json`, per-class `confusion_matrix.csv`, `test_predictions.csv`, and the trained `cwru_random_forest.joblib`. The app reads these outputs for its benchmark tab and enables the CWRU model in the sidebar. The saved model requires a 12 kHz sensor trace.
 
-This is a cross-load benchmark on one test rig, not a machine-independent validation. Do not interpret it as proof of deployment performance.
+`evaluate_robustness.py` adds leave-one-load-out evaluation (four folds, retraining on the other three loads) and leave-one-recording-out evaluation (one fold for each of the 16 complete recordings). Outputs go to `outputs/cwru/robustness/`: per-load metrics, per-recording scores, a pooled recording-held-out confusion matrix, and a JSON summary. No windows from a held-out recording enter that fold's training data.
+
+These are robustness checks across loads and recordings on the same laboratory rig, not machine-independent validation. The CWRU data use seeded faults and do not represent run-to-failure behavior. Do not interpret these results as proof of deployment performance.
 
 ## Tests
 
@@ -77,6 +80,7 @@ src/pdm/io.py         CSV parsing and signal-column selection
 src/pdm/signals.py    Repeatable synthetic demo/training signals
 src/pdm/cwru.py       CWRU file loader and recording-aware split
 src/pdm/evaluation.py Real-data training and metrics
+src/pdm/robustness.py Load- and recording-held-out experiments
 scripts/              CWRU download/evaluation commands
 tests/                Signal, CSV, and split tests
 data/                 Synthetic sample; real CWRU files stay local
