@@ -1,0 +1,137 @@
+recording_id,load_hp,label,predicted_label,correct,score
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,0.9984407665505226
+100,3,Normal,Normal,True,0.9984407665505226
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,1.0
+100,3,Normal,Normal,True,0.9984407665505226
+108,3,Inner race,Inner race,True,1.0
+108,3,Inner race,Inner race,True,0.919140370766941
+108,3,Inner race,Inner race,True,0.919140370766941
+108,3,Inner race,Inner race,True,0.9551630980396684
+108,3,Inner race,Inner race,True,0.8326630980396683
+108,3,Inner race,Inner race,True,0.8101630980396684
+108,3,Inner race,Inner race,True,0.9551630980396684
+108,3,Inner race,Inner race,True,0.9678278707669411
+108,3,Inner race,Inner race,True,0.9678278707669411
+108,3,Inner race,Inner race,True,0.8326630980396683
+108,3,Inner race,Inner race,True,0.9551630980396684
+108,3,Inner race,Inner race,True,0.9551630980396684
+108,3,Inner race,Inner race,True,0.9551630980396684
+108,3,Inner race,Inner race,True,0.871640370766941
+108,3,Inner race,Inner race,True,0.7801630980396683
+108,3,Inner race,Inner race,True,0.7801630980396683
+108,3,Inner race,Inner race,True,1.0
+108,3,Inner race,Inner race,True,0.825
+108,3,Inner race,Inner race,True,0.919140370766941
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9991201117318436
+121,3,Ball,Ball,True,0.9640429725026841
+121,3,Ball,Ball,True,0.9590429725026841
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.996866845181321
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+121,3,Ball,Ball,True,0.9978076117318434
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0
+133,3,Outer race,Outer race,True,1.0

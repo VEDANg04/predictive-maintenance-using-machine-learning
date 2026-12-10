@@ -1,0 +1,5 @@
+actual,Normal,Inner race,Ball,Outer race
+Normal,79,0,0,0
+Inner race,0,19,0,0
+Ball,0,0,19,0
+Outer race,0,0,0,19
