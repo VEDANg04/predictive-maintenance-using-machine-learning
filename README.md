@@ -56,7 +56,20 @@ The benchmark extracts the same signal features used by the dashboard and trains
 
 `evaluate_robustness.py` adds leave-one-load-out evaluation (four folds, retraining on the other three loads) and leave-one-recording-out evaluation (one fold for each of the 16 complete recordings). Outputs go to `outputs/cwru/robustness/`: per-load metrics, per-recording scores, a pooled recording-held-out confusion matrix, and a JSON summary. No windows from a held-out recording enter that fold's training data.
 
-These are robustness checks across loads and recordings on the same laboratory rig, not machine-independent validation. The CWRU data use seeded faults and do not represent run-to-failure behavior. Do not interpret these results as proof of deployment performance.
+### Current robustness results
+
+Using 1-second windows with a 0.5-second step, the current run scored 100% accuracy, balanced accuracy, and macro F1 in all four held-out-load folds:
+
+| Held-out load | Test recordings | Test windows | Accuracy |
+| ---: | ---: | ---: | ---: |
+| 0 HP | 4 | 96 | 100% |
+| 1 HP | 4 | 136 | 100% |
+| 2 HP | 4 | 136 | 100% |
+| 3 HP | 4 | 136 | 100% |
+
+The leave-one-recording-out run also scored 100% accuracy, balanced accuracy, and macro F1 across 16 held-out recordings and 504 windows; the lowest individual recording accuracy was 100%. These are the results in the checked-in `outputs/cwru/robustness/` artifacts. Rerun the command above to regenerate them after changing the data or evaluation code.
+
+These are robustness checks across loads and recordings on the same laboratory rig, not machine-independent validation. CWRU uses seeded faults and recordings from a controlled test setup; perfect scores here should be treated cautiously and do not establish performance on production machinery. The data do not represent run-to-failure behavior. Do not interpret these results as proof of deployment performance.
 
 ## Tests
 
