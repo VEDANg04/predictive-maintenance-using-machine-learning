@@ -15,6 +15,12 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[2]
 REAL_MODEL_PATH = ROOT / "outputs" / "cwru" / "cwru_random_forest.joblib"
 CWRU_METRICS_PATH = ROOT / "outputs" / "cwru" / "metrics.json"
+CWRU_WINDOW_SECONDS = 1.0
+if CWRU_METRICS_PATH.is_file():
+    try:
+        CWRU_WINDOW_SECONDS = float(json.loads(CWRU_METRICS_PATH.read_text(encoding="utf-8")).get("window_seconds", 1.0))
+    except (OSError, TypeError, ValueError):
+        pass
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -121,16 +127,20 @@ with st.sidebar:
     use_cwru_model = model_options[selected_model] == "cwru"
     if use_cwru_model:
         sample_rate = 12_000
-        st.caption("CWRU model expects a 12 kHz drive-end signal.")
+        window_seconds = CWRU_WINDOW_SECONDS
+        st.caption(
+            f"Fixed model configuration · 12 kHz drive-end signal · {window_seconds:g}-second windows."
+        )
     else:
         sample_rate = st.number_input(
             "Sampling rate (Hz)", min_value=16, max_value=100000, value=1024, step=128,
             help="Enter the sensor's recorded samples per second.",
         )
-    window_seconds = st.slider(
-        "Window length (seconds)", min_value=0.25, max_value=4.0, value=2.0, step=0.25,
-        help="Signal is analyzed in complete, non-overlapping windows.",
-    )
+        window_seconds = st.slider(
+            "Window length (seconds)", min_value=0.25, max_value=4.0,
+            value=2.0, step=0.25, key="demo_window_length",
+            help="Signal is analyzed in complete, non-overlapping windows.",
+        )
     uploaded = st.file_uploader(
         "Sensor data (CSV)", type=["csv"],
         help="Upload a CSV with a numeric vibration/acceleration column.",
